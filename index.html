@@ -1,200 +1,715 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PC Craft — Сборка, апгрейд и настройка ПК</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КПК (KPC) — Сборка, подбор и обслуживание ПК</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="header">
-        <div class="container header__inner">
-            <a href="#hero" class="logo">
-                <img src="img/logo.svg" alt="Логотип PC Craft" class="logo__icon" width="36" height="36">
-                <span>PC Craft</span>
+  <div class="app-shell">
+    <aside class="rail" id="sideRail">
+      <div class="rail__top">
+        <a href="#home" class="brand" data-route="home" aria-label="КПК — На главную">
+          <img src="img/logo.svg" alt="Логотип КПК" class="brand__mark" width="38" height="38">
+          <div class="brand__meta">
+            <span class="brand__name">КПК</span>
+            <span class="brand__sub">КУЗНЕЦОВ ПК · РФ</span>
+          </div>
+        </a>
+
+        <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="nav" id="mainNav" aria-label="Навигация по разделам">
+        <span class="nav__group-label">РАЗДЕЛЫ</span>
+        <a href="#home" class="nav__link is-active" data-route="home">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+            <rect x="13" y="3" width="8" height="8" rx="1.5"/>
+            <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+            <rect x="13" y="13" width="8" height="8" rx="1.5"/>
+          </svg>
+          <span>Главная</span>
+          <span class="nav__idx">01</span>
+        </a>
+        <a href="#builds" class="nav__link" data-route="builds">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="5" y="3" width="14" height="18" rx="2"/>
+            <line x1="9" y1="7" x2="15" y2="7"/>
+            <circle cx="12" cy="14" r="2.5"/>
+          </svg>
+          <span>Готовые ПК</span>
+          <span class="nav__idx">02</span>
+        </a>
+        <a href="#works" class="nav__link" data-route="works">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <circle cx="9" cy="10" r="1.5"/>
+            <path d="M21 16l-5-5-4 4-2-2-7 7"/>
+          </svg>
+          <span>Работы</span>
+          <span class="nav__idx">03</span>
+        </a>
+        <a href="#services" class="nav__link" data-route="services">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+          <span>Услуги</span>
+          <span class="nav__idx">04</span>
+        </a>
+        <a href="#configurator" class="nav__link nav__link--accent" data-route="configurator">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+            <circle cx="9" cy="6" r="2" fill="currentColor"/>
+            <circle cx="15" cy="12" r="2" fill="currentColor"/>
+            <circle cx="11" cy="18" r="2" fill="currentColor"/>
+          </svg>
+          <span>Подбор ПК</span>
+          <span class="nav__idx">05</span>
+        </a>
+        <a href="#contacts" class="nav__link" data-route="contacts">
+          <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>
+            <path d="M3 7l9 6 9-6"/>
+          </svg>
+          <span>Контакты</span>
+          <span class="nav__idx">06</span>
+        </a>
+      </nav>
+
+      <div class="rail__foot">
+        <div class="status-pill" id="orderStatusPill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="orderStatusText">Приём заявок открыт</span>
+        </div>
+        <p class="rail__code">KPC-SYS / REV 3.3</p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar__path">
+          <span class="mono">КПК</span>
+          <span class="topbar__sep">/</span>
+          <span class="topbar__current" id="topbarTitle">Главная</span>
+        </div>
+        <div class="topbar__right">
+          <span class="topbar__loc mono">РАБОТАЕМ ПО ВСЕЙ РФ</span>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему оформления">
+            <span class="theme-toggle__dot" aria-hidden="true"></span>
+            <span id="themeToggleLabel">Светлая</span>
+          </button>
+          <a href="#configurator" class="btn btn--primary btn--sm" data-route="configurator">Собрать ПК ↗</a>
+        </div>
+      </header>
+
+      <main class="stage" id="mainStage">
+        <!-- Главная -->
+        <section id="home" class="view is-active" data-view="home" data-title="Главная">
+          <div class="hero-grid">
+            <div class="hero-main panel">
+              <div class="kicker mono">01 / МАСТЕРСКАЯ КУЗНЕЦОВ ПК</div>
+              <h1 class="hero__title">Сборка, апгрейд и обслуживание ПК с инженерным подходом</h1>
+              <p class="hero__lead">
+                Собираем настольные и компактные системы под конкретные задачи — от браузера и игр до монтажа и локальных нейросетей.
+                Обслуживаем видеокарты и ноутбуки, аккуратно укладываем кабели, проверяем каждую машину стресс-тестами и работаем по всей РФ.
+              </p>
+              <div class="hero__actions">
+                <a href="#configurator" class="btn btn--primary" data-route="configurator">Подобрать ПК ↗</a>
+                <a href="#builds" class="btn btn--soft" data-route="builds">Готовые сборки (60к / 110к)</a>
+                <a href="#services" class="btn btn--ghost" data-route="services">Панель услуг</a>
+              </div>
+            </div>
+
+            <div class="hero-side">
+              <div class="panel spec-box">
+                <div class="panel__head">
+                  <span class="mono">ПРИНЦИПЫ KPC</span>
+                </div>
+                <ol class="steps-compact">
+                  <li>
+                    <span class="mono step-num">01</span>
+                    <div>
+                      <strong>Смета до покупки</strong>
+                      <p>Список совместимых деталей со ссылками и без навязанных позиций.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="mono step-num">02</span>
+                    <div>
+                      <strong>Монтаж и кабель-менеджмент</strong>
+                      <p>Скрытая укладка, настройка воздушного потока, BIOS и XMP.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="mono step-num">03</span>
+                    <div>
+                      <strong>Контроль температур</strong>
+                      <p>Прогон OCCT, FurMark и проверка стабильности памяти до выдачи.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="mono step-num">04</span>
+                    <div>
+                      <strong>Бережная упаковка и доставка по РФ</strong>
+                      <p>Фиксация видеокарты, мягкий наполнитель, двойная коробка и страховка груза при отправке в другой город.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-bar">
+            <span class="mono">ОСНОВНЫЕ МОДУЛИ</span>
+            <span class="section-bar__line"></span>
+          </div>
+
+          <div class="quick-grid">
+            <a href="#builds" class="quick-card panel" data-route="builds">
+              <div class="quick-card__top">
+                <span class="mono">02 / ГОТОВЫЕ ПК</span>
+                <span class="arrow">↗</span>
+              </div>
+              <h2>Сборки за 60к и 110к</h2>
+              <p>Проверенные конфигурации с точным составом комплектующих, тестами FPS в играх, температурами и уровнем шума.</p>
             </a>
 
-            <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <a href="#configurator" class="quick-card panel" data-route="configurator">
+              <div class="quick-card__top">
+                <span class="mono">05 / ПОДБОР ПК</span>
+                <span class="arrow">↗</span>
+              </div>
+              <h2>Индивидуальный подбор</h2>
+              <p>Укажите бюджет, игры, софт, нейросети или сёрфинг — соберём конфигурацию под апгрейд или максимум мощности сейчас.</p>
+            </a>
 
-            <nav class="nav" id="mainNav">
-                <a href="#hero" class="nav__link">Главная</a>
-                <a href="#about" class="nav__link">Обо мне</a>
-                <a href="#portfolio" class="nav__link">Портфолио</a>
-                <a href="#contact" class="nav__link">Контакты</a>
-            </nav>
+            <a href="#services" class="quick-card panel" data-route="services">
+              <div class="quick-card__top">
+                <span class="mono">04 / СЕРВИС</span>
+                <span class="arrow">↗</span>
+              </div>
+              <h2>Обслуживание и чистка</h2>
+              <p>Замена термопасты и термопрокладок на GPU, чистка ПК и ноутбуков, перенос в новый корпус и андервольт.</p>
+            </a>
+          </div>
+
+          <div class="section-bar">
+            <span class="mono">ИЗБРАННЫЕ РАБОТЫ</span>
+            <span class="section-bar__line"></span>
+            <a href="#works" class="link-inline mono" data-route="works" id="homeAllWorksLink">СМОТРЕТЬ ВСЕ →</a>
+          </div>
+
+          <div class="preview-grid" id="featuredWorksGrid"></div>
+        </section>
+
+        <!-- Готовые сборки -->
+        <section id="builds" class="view" data-view="builds" data-title="Готовые ПК">
+          <div class="view-head">
+            <div>
+              <div class="kicker mono">02 / ГОТОВЫЕ КОНФИГУРАЦИИ</div>
+              <h2 class="view-title">Проверенные сборки: 60 000 ₽ и 110 000 ₽</h2>
+              <p class="view-sub">Два оптимальных варианта, которые можно заказать с доставкой по всей РФ или взять за основу и доработать под себя в подборе.</p>
+            </div>
+            <a href="#configurator" class="btn btn--soft" data-route="configurator">Другой бюджет? В подбор ↗</a>
+          </div>
+
+          <div class="builds-grid" id="readyBuildsGrid"></div>
+        </section>
+
+        <!-- Портфолио работ -->
+        <section id="works" class="view" data-view="works" data-title="Работы">
+          <div class="view-head">
+            <div>
+              <div class="kicker mono">03 / АРХИВ ВЫПОЛНЕННЫХ ЗАДАЧ</div>
+              <h2 class="view-title">Портфолио работ</h2>
+              <p class="view-sub">Сборки, апгрейды и техническое обслуживание. Кликните по любой карточке, чтобы рассмотреть фото в полном размере.</p>
+            </div>
+
+            <div class="filter-bar" id="worksFilterBar" role="tablist" aria-label="Фильтр работ"></div>
+          </div>
+
+          <div class="gallery" id="worksGallery"></div>
+        </section>
+
+        <!-- Панель услуг -->
+        <section id="services" class="view" data-view="services" data-title="Услуги">
+          <div class="view-head">
+            <div>
+              <div class="kicker mono">04 / ПАНЕЛЬ УСЛУГ И ОБСЛУЖИВАНИЯ</div>
+              <h2 class="view-title">Услуги мастерской</h2>
+              <p class="view-sub">Отметьте нужные позиции — они сразу соберутся в аккуратную заявку. Для сборки нового ПК перейдите в «Готовые ПК» или «Подбор ПК».</p>
+            </div>
+            <a href="#configurator" class="btn btn--soft" data-route="configurator">Нужен подбор сборки ↗</a>
+          </div>
+
+          <div class="services-grid" id="servicesGrid"></div>
+
+          <div class="service-dock panel" id="serviceDock">
+            <div class="service-dock__info">
+              <span class="mono">ВЫБРАНО УСЛУГ: <strong id="selectedServicesCount">0</strong></span>
+              <p id="selectedServicesList">Отметьте нужные карточки выше, чтобы сразу перенести их в заявку</p>
+            </div>
+            <button type="button" class="btn btn--primary" id="applyServicesBtn">Оформить выбранное ↗</button>
+          </div>
+        </section>
+
+        <!-- Подбор ПК -->
+        <section id="configurator" class="view" data-view="configurator" data-title="Подбор ПК">
+          <div class="view-head">
+            <div>
+              <div class="kicker mono">05 / КОНФИГУРАТОР БРИФА</div>
+              <h2 class="view-title">Подбор ПК под ваши задачи</h2>
+              <p class="view-sub">Заполните параметры — я сразу пойму сценарий использования, бюджет и приоритеты. Отправляем готовые сборки по всей России.</p>
+            </div>
+          </div>
+
+          <div class="closed-banner" id="configClosedBanner" hidden></div>
+
+          <div class="config-layout">
+            <form class="config-form" id="pcConfigForm" novalidate>
+              <div class="panel config-block" role="group" aria-labelledby="config-step-1">
+                <h3 class="config-legend" id="config-step-1"><span class="mono">01</span> Бюджет на сборку</h3>
+                <div class="budget-row">
+                  <div class="budget-input-wrap">
+                    <label for="budgetNumber" class="field-label">Ориентировочная сумма, ₽</label>
+                    <input type="number" id="budgetNumber" name="budget" min="30000" max="500000" step="5000" value="110000">
+                  </div>
+                  <div class="budget-presets" aria-label="Быстрый выбор бюджета">
+                    <button type="button" class="preset-btn" data-budget="60000">60 000 ₽</button>
+                    <button type="button" class="preset-btn is-active" data-budget="110000">110 000 ₽</button>
+                    <button type="button" class="preset-btn" data-budget="160000">160 000 ₽</button>
+                    <button type="button" class="preset-btn" data-budget="250000">250 000 ₽</button>
+                  </div>
+                </div>
+                <input type="range" id="budgetRange" class="range-slider" min="35000" max="350000" step="5000" value="110000" aria-label="Ползунок бюджета">
+                <div class="range-scale mono">
+                  <span>35 000 ₽</span>
+                  <span>150 000 ₽</span>
+                  <span>350 000 ₽</span>
+                </div>
+              </div>
+
+              <div class="panel config-block" role="group" aria-labelledby="config-step-2">
+                <h3 class="config-legend" id="config-step-2"><span class="mono">02</span> Под какие задачи собираем?</h3>
+                <p class="config-hint">Можно выбрать несколько вариантов — ниже плавно откроются уточняющие поля.</p>
+
+                <div class="purpose-grid">
+                  <label class="switch-card">
+                    <input type="checkbox" name="purpose" value="games" data-detail="detail-games">
+                    <span class="switch-card__box">
+                      <strong>Игры</strong>
+                      <small>Киберспорт, AAA, 1080p–4K</small>
+                    </span>
+                  </label>
+
+                  <label class="switch-card">
+                    <input type="checkbox" name="purpose" value="editing" data-detail="detail-editing">
+                    <span class="switch-card__box">
+                      <strong>Монтаж / 3D</strong>
+                      <small>Видео, рендер, графика</small>
+                    </span>
+                  </label>
+
+                  <label class="switch-card">
+                    <input type="checkbox" name="purpose" value="ai" data-detail="detail-ai">
+                    <span class="switch-card__box">
+                      <strong>Нейросети / ИИ</strong>
+                      <small>Локальные LLM, генерация</small>
+                    </span>
+                  </label>
+
+                  <label class="switch-card">
+                    <input type="checkbox" name="purpose" value="work" data-detail="detail-work">
+                    <span class="switch-card__box">
+                      <strong>Код / работа</strong>
+                      <small>IDE, Docker, виртуалки</small>
+                    </span>
+                  </label>
+
+                  <label class="switch-card">
+                    <input type="checkbox" name="purpose" value="surfing" data-detail="detail-surfing">
+                    <span class="switch-card__box">
+                      <strong>Интернет-сёрфинг</strong>
+                      <small>Браузер, фильмы, учёба</small>
+                    </span>
+                  </label>
+                </div>
+
+                <div class="detail-stack">
+                  <div class="accordion" id="detail-games">
+                    <div class="accordion__inner">
+                      <div class="detail-drawer">
+                        <label for="gamesInput" class="field-label">Какие игры, разрешение и герцовка монитора?</label>
+                        <input type="text" id="gamesInput" placeholder="Например: CS2, Cyberpunk 2077, Elden Ring — 1440p 165Hz">
+                        <div class="tag-row" data-target="gamesInput">
+                          <button type="button" class="mini-tag">CS2 / Valorant</button>
+                          <button type="button" class="mini-tag">AAA на ультра</button>
+                          <button type="button" class="mini-tag">1080p 144Hz</button>
+                          <button type="button" class="mini-tag">1440p 165Hz</button>
+                          <button type="button" class="mini-tag">4K 60+ FPS</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion" id="detail-editing">
+                    <div class="accordion__inner">
+                      <div class="detail-drawer">
+                        <label for="editingInput" class="field-label">В каких программах работаете?</label>
+                        <input type="text" id="editingInput" placeholder="Например: Premiere Pro 4K, After Effects, Blender Cycles">
+                        <div class="tag-row" data-target="editingInput">
+                          <button type="button" class="mini-tag">Premiere Pro</button>
+                          <button type="button" class="mini-tag">DaVinci Resolve</button>
+                          <button type="button" class="mini-tag">After Effects</button>
+                          <button type="button" class="mini-tag">Blender / 3D</button>
+                          <button type="button" class="mini-tag">Photoshop / Figma</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion" id="detail-ai">
+                    <div class="accordion__inner">
+                      <div class="detail-drawer">
+                        <label for="aiInput" class="field-label">Сколько параметров у моделей и какие задачи?</label>
+                        <input type="text" id="aiInput" placeholder="Например: локальные LLM 14B–32B, ComfyUI / Flux, 16–24 ГБ VRAM">
+                        <div class="tag-row" data-target="aiInput">
+                          <button type="button" class="mini-tag">LLM 7B–14B</button>
+                          <button type="button" class="mini-tag">LLM 32B–70B</button>
+                          <button type="button" class="mini-tag">ComfyUI / Flux</button>
+                          <button type="button" class="mini-tag">Обучение / LoRA</button>
+                          <button type="button" class="mini-tag">Максимум VRAM</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion" id="detail-work">
+                    <div class="accordion__inner">
+                      <div class="detail-drawer">
+                        <label for="workInput" class="field-label">Какие среды разработки или рабочие задачи?</label>
+                        <input type="text" id="workInput" placeholder="Например: Visual Studio, Docker-контейнеры, компиляция C++/Rust">
+                        <div class="tag-row" data-target="workInput">
+                          <button type="button" class="mini-tag">Visual Studio / JetBrains</button>
+                          <button type="button" class="mini-tag">Docker / WSL</button>
+                          <button type="button" class="mini-tag">Компиляция C++/Rust</button>
+                          <button type="button" class="mini-tag">Виртуальные машины</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion" id="detail-surfing">
+                    <div class="accordion__inner">
+                      <div class="detail-drawer">
+                        <label for="surfingInput" class="field-label">Уточните сценарий (браузер, кино, учёба, тишина)?</label>
+                        <input type="text" id="surfingInput" placeholder="Например: 50+ вкладок браузера, фильмы 4K, бесшумный компактный корпус">
+                        <div class="tag-row" data-target="surfingInput">
+                          <button type="button" class="mini-tag">Браузер 50+ вкладок</button>
+                          <button type="button" class="mini-tag">Фильмы 4K / YouTube</button>
+                          <button type="button" class="mini-tag">Офис и учёба</button>
+                          <button type="button" class="mini-tag">Бесшумный ПК</button>
+                          <button type="button" class="mini-tag">Встроенная графика ок</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel config-block" role="group" aria-labelledby="config-step-3">
+                <h3 class="config-legend" id="config-step-3"><span class="mono">03</span> Стратегия и комплектующие</h3>
+
+                <div class="split-field">
+                  <div>
+                    <span class="field-label">На что делаем ставку?</span>
+                    <div class="radio-group">
+                      <label class="radio-pill">
+                        <input type="radio" name="strategy" value="Максимум мощности сейчас" checked>
+                        <span>
+                          <strong>Максимум сейчас</strong>
+                          <small>Весь бюджет в текущий FPS и скорость</small>
+                        </span>
+                      </label>
+                      <label class="radio-pill">
+                        <input type="radio" name="strategy" value="Задел на апгрейд в будущем">
+                        <span>
+                          <strong>Задел на апгрейд</strong>
+                          <small>Свежая платформа, плата и БП с запасом</small>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="field-label">Новые или частично б/у детали?</span>
+                    <div class="radio-group">
+                      <label class="radio-pill">
+                        <input type="radio" name="condition" value="Только новые комплектующие" checked>
+                        <span>
+                          <strong>Фулл новье</strong>
+                          <small>Запечатанные детали с гарантией магазина</small>
+                        </span>
+                      </label>
+                      <label class="radio-pill">
+                        <input type="radio" name="condition" value="Частично б/у комплектующие">
+                        <span>
+                          <strong>Частично б/у</strong>
+                          <small>Больше мощности за тот же бюджет</small>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion" id="warrantyAccordion">
+                  <div class="accordion__inner">
+                    <div class="warranty-alert" role="alert">
+                      <span class="warranty-alert__icon mono" aria-hidden="true">!</span>
+                      <div>
+                        <strong>Важно про гарантию:</strong>
+                        <p>При использовании б/у комплектующих официальная гарантия магазина пропадает. Каждая деталь проверяется тестами перед сборкой, но гарантийные обязательства магазина на б/у позиции не действуют.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel config-block" role="group" aria-labelledby="config-step-4">
+                <h3 class="config-legend" id="config-step-4"><span class="mono">04</span> Пожелания и отправка</h3>
+
+                <div class="field-stack">
+                  <label for="configWishes" class="field-label">Пожелания по сборке</label>
+                  <div class="tag-row" data-target="configWishes">
+                    <button type="button" class="mini-tag">Максимально тихий</button>
+                    <button type="button" class="mini-tag">Компактный корпус</button>
+                    <button type="button" class="mini-tag">Строго без RGB</button>
+                    <button type="button" class="mini-tag">Белая сборка</button>
+                    <button type="button" class="mini-tag">Доставка в другой город</button>
+                  </div>
+                  <textarea id="configWishes" name="message" rows="3" placeholder="Цвет, размеры корпуса, шум, город доставки, нужно ли учитывать монитор..."></textarea>
+                </div>
+
+                <div class="two-col">
+                  <div class="field-stack">
+                    <label for="configName" class="field-label">Ваше имя *</label>
+                    <input type="text" id="configName" name="name" placeholder="Например, Дмитрий" required>
+                    <span class="field-error" id="configNameError"></span>
+                  </div>
+                  <div class="field-stack">
+                    <label for="configEmail" class="field-label">Email *</label>
+                    <input type="email" id="configEmail" name="email" placeholder="example@mail.ru" required>
+                    <span class="field-error" id="configEmailError"></span>
+                  </div>
+                </div>
+
+                <div class="channel-block">
+                  <span class="field-label">Через что удобнее связаться?</span>
+                  <div class="channel-grid">
+                    <label class="channel-pill">
+                      <input type="radio" name="configChannel" value="telegram" checked>
+                      <span>Telegram <small class="mono">@Amanito777</small></span>
+                    </label>
+                    <label class="channel-pill">
+                      <input type="radio" name="configChannel" value="email">
+                      <span>Почта <small class="mono">Gmail</small></span>
+                    </label>
+                    <label class="channel-pill">
+                      <input type="radio" name="configChannel" value="vk">
+                      <span>ВКонтакте <small class="mono">VK</small></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="submit-row">
+                  <button type="submit" class="btn btn--primary" id="configSubmitBtn">Отправить бриф ↗</button>
+                  <button type="button" class="btn btn--soft" id="copyBriefBtn">Скопировать текст</button>
+                </div>
+                <p class="form-status" id="configStatus" role="status"></p>
+              </div>
+            </form>
+
+            <aside class="summary-pane">
+              <div class="panel summary-card">
+                <div class="panel__head">
+                  <span class="mono">ЛИСТ ПОДБОРА</span>
+                  <span class="mono summary-card__rev">LIVE</span>
+                </div>
+
+                <dl class="spec-list">
+                  <div class="spec-row">
+                    <dt>Бюджет</dt>
+                    <dd class="mono" id="sumBudget">110 000 ₽</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>Задачи</dt>
+                    <dd id="sumPurpose">Не выбраны</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>Ставка</dt>
+                    <dd id="sumStrategy">Максимум мощности сейчас</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>Детали</dt>
+                    <dd id="sumCondition">Только новые</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>Связь</dt>
+                    <dd class="mono" id="sumChannel">Telegram</dd>
+                  </div>
+                </dl>
+
+                <div class="summary-preview">
+                  <span class="mono summary-preview__label">ТЕКСТ ЗАЯВКИ</span>
+                  <pre id="briefPreview"></pre>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contacts" class="view" data-view="contacts" data-title="Контакты">
+          <div class="view-head">
+            <div>
+              <div class="kicker mono">06 / ПРЯМАЯ СВЯЗЬ</div>
+              <h2 class="view-title">Контакты и запись на сервис</h2>
+              <p class="view-sub">Работаем по всей РФ: личная встреча в Санкт-Петербурге или бережная отправка готового ПК транспортной компанией в любой город.</p>
+            </div>
+          </div>
+
+          <div class="closed-banner" id="contactClosedBanner" hidden></div>
+
+          <div class="contacts-layout">
+            <div class="contact-cards">
+              <a href="https://t.me/Amanito777" target="_blank" rel="noopener noreferrer" class="contact-tile panel">
+                <span class="mono contact-tile__label">TELEGRAM</span>
+                <strong>@Amanito777</strong>
+                <span class="contact-tile__note">Быстрее всего отвечу здесь ↗</span>
+              </a>
+
+              <a href="https://vk.com/umpalumpa123" target="_blank" rel="noopener noreferrer" class="contact-tile panel">
+                <span class="mono contact-tile__label">ВКОНТАКТЕ</span>
+                <strong>vk.com/umpalumpa123</strong>
+                <span class="contact-tile__note">Личные сообщения ↗</span>
+              </a>
+
+              <a href="mailto:kuznetsov6033@gmail.com" class="contact-tile panel">
+                <span class="mono contact-tile__label">EMAIL</span>
+                <strong>kuznetsov6033@gmail.com</strong>
+                <span class="contact-tile__note">Для смет и подробных ТЗ ↗</span>
+              </a>
+
+              <a href="tel:+79509596033" class="contact-tile panel">
+                <span class="mono contact-tile__label">ТЕЛЕФОН</span>
+                <strong>+7 (950) 959-60-33</strong>
+                <span class="contact-tile__note">Звонки и мессенджеры ↗</span>
+              </a>
+            </div>
+
+            <form class="panel simple-form" id="contactForm" novalidate>
+              <div class="panel__head">
+                <span class="mono">ФОРМА ОБРАТНОЙ СВЯЗИ</span>
+                <span class="mono">СЕРВИС / ВОПРОС</span>
+              </div>
+
+              <div class="field-stack">
+                <label for="contactName" class="field-label">Имя *</label>
+                <input type="text" id="contactName" name="name" placeholder="Как к вам обращаться" required>
+              </div>
+
+              <div class="field-stack">
+                <label for="contactEmail" class="field-label">Email *</label>
+                <input type="email" id="contactEmail" name="email" placeholder="example@mail.ru" required>
+                <span class="field-error" id="contactEmailError"></span>
+              </div>
+
+              <div class="field-stack">
+                <label for="contactMessage" class="field-label">Текст заявки *</label>
+                <textarea id="contactMessage" name="message" rows="5" placeholder="Опишите модель ПК/ноутбука, проблему или нужные услуги..." required></textarea>
+              </div>
+
+              <div class="channel-block">
+                <span class="field-label">Способ связи:</span>
+                <div class="channel-grid">
+                  <label class="channel-pill">
+                    <input type="radio" name="contactChannel" value="telegram" checked>
+                    <span>Telegram</span>
+                  </label>
+                  <label class="channel-pill">
+                    <input type="radio" name="contactChannel" value="email">
+                    <span>Почта</span>
+                  </label>
+                  <label class="channel-pill">
+                    <input type="radio" name="contactChannel" value="vk">
+                    <span>ВКонтакте</span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn--primary" id="contactSubmitBtn">Отправить заявку ↗</button>
+              <p class="form-status" id="contactStatus" role="status"></p>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__left">
+          <span class="mono">&copy; 2026 КПК (KPC)</span>
+          <span class="footer__dot" aria-hidden="true">·</span>
+          <span>Доставка по РФ</span>
+          <span class="footer__dot" aria-hidden="true">·</span>
+          <a href="tel:+79509596033">+7 (950) 959-60-33</a>
+          <span class="footer__dot" aria-hidden="true">·</span>
+          <a href="mailto:kuznetsov6033@gmail.com">kuznetsov6033@gmail.com</a>
         </div>
-    </header>
 
-    <main>
-        <section id="hero" class="hero">
-            <div class="container hero__content">
-                <p class="hero__tag">Индивидуальный подбор комплектующих</p>
-                <h1 class="hero__title">Тихие и мощные ПК под задачи и бюджет</h1>
-                <p class="hero__text">
-                    Собираю компьютеры для игр, программирования, 3D-графики и учёбы.
-                    Подбираю совместимые комплектующие без переплаты за маркетинг, делаю аккуратный
-                    кабель-менеджмент и проверяю систему под нагрузкой до выдачи.
-                </p>
-                <div class="hero__actions">
-                    <a href="#contact" class="btn btn--primary">Рассчитать сборку</a>
-                    <a href="#portfolio" class="btn btn--outline">Посмотреть работы</a>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="section about">
-            <div class="container">
-                <h2 class="section__title">Обо мне</h2>
-                <div class="about__grid">
-                    <div class="about__text">
-                        <p>
-                            Занимаюсь сборкой, диагностикой и модернизацией настольных компьютеров более трёх лет.
-                            Главная цель в каждом проекте — сбалансировать процессор, видеокарту, охлаждение и блок
-                            питания так, чтобы система работала стабильно, тихо и без перегрева даже под длительной нагрузкой.
-                        </p>
-                        <p>
-                            Перед сборкой составляю прозрачную смету со ссылками на магазины. После монтажа обновляю BIOS,
-                            настраиваю XMP-профиль оперативной памяти, кривые оборотов вентиляторов и прогоняю стресс-тесты
-                            OCCT и FurMark. Также помогаю ускорить старые ПК: чистка от пыли, замена термопасты и установка SSD.
-                        </p>
-                    </div>
-                    <ul class="stats">
-                        <li class="stats__item">
-                            <span class="stats__num">40+</span>
-                            <span class="stats__label">собранных и обновлённых систем</span>
-                        </li>
-                        <li class="stats__item">
-                            <span class="stats__num">24 ч</span>
-                            <span class="stats__label">средний срок сборки и тестов</span>
-                        </li>
-                        <li class="stats__item">
-                            <span class="stats__num">100%</span>
-                            <span class="stats__label">прозрачная смета комплектующих</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="portfolio" class="section portfolio">
-            <div class="container">
-                <h2 class="section__title">Портфолио и рабочие станции</h2>
-                <p class="section__subtitle">
-                    Примеры сборок, обслуживания системных блоков и настройки рабочих мест.
-                </p>
-
-                <div class="gallery">
-                    <figure class="card">
-                        <div class="card__img-wrap">
-                            <img src="img/work-1.jpg" alt="Готовая сборка ПК в корпусе с закалённым стеклом" loading="lazy">
-                        </div>
-                        <figcaption class="card__caption">
-                            <h3>Игровой и рабочий системный блок</h3>
-                            <p>Сборка в строгом чёрном корпусе с закалённым стеклом и продуваемой передней панелью.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="card">
-                        <div class="card__img-wrap">
-                            <img src="img/work-2.jpg" alt="Кабель-менеджмент и охлаждение внутри корпуса" loading="lazy">
-                        </div>
-                        <figcaption class="card__caption">
-                            <h3>Кабель-менеджмент и охлаждение</h3>
-                            <p>Скрытая укладка проводов, двухбашенный кулер, RTX от Gigabyte и настройка воздушного потока.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="card">
-                        <div class="card__img-wrap">
-                            <img src="img/work-3.jpg" alt="Подбор и проверка видеокарты Palit" loading="lazy">
-                        </div>
-                        <figcaption class="card__caption">
-                            <h3>Подбор и тестирование видеокарт</h3>
-                            <p>Проверка температур, обслуживания и стабильности GPU под нагрузкой перед установкой.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="card">
-                        <div class="card__img-wrap">
-                            <img src="img/work-4.jpg" alt="Комплект апгрейда на базе MSI A520M-A PRO" loading="lazy">
-                        </div>
-                        <figcaption class="card__caption">
-                            <h3>Апгрейд платформы под бюджет</h3>
-                            <p>Сборка комплекта MSI A520M-A PRO, башни ID-Cooling SE-903-XT Black и памяти XPG.</p>
-                        </figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section contact">
-            <div class="container contact__wrap">
-                <div class="contact__info">
-                    <h2 class="section__title">Связаться со мной</h2>
-                    <p>
-                        Опишите ваши задачи, примерный бюджет и пожелания по размерам корпуса или уровню шума.
-                        Заявка сразу уйдёт в Telegram — отвечу в течение дня и предложу 2–3 оптимальные конфигурации.
-                    </p>
-                </div>
-
-                <form class="form" id="feedbackForm" novalidate>
-                    <div class="form__group">
-                        <label for="userName">Имя</label>
-                        <input type="text" id="userName" name="name" placeholder="Например, Алексей" required>
-                    </div>
-
-                    <div class="form__group">
-                        <label for="userEmail">Email</label>
-                        <input type="email" id="userEmail" name="email" placeholder="example@mail.ru" required>
-                        <span class="form__error" id="emailError"></span>
-                    </div>
-
-                    <div class="form__group">
-                        <label for="userMessage">Сообщение</label>
-                        <textarea id="userMessage" name="message" rows="4" placeholder="Бюджет, задачи (игры, код, монтаж)..." required></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn--primary form__submit" id="submitBtn">Отправить в Telegram</button>
-                    <p class="form__status" id="formStatus" role="status"></p>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container footer__inner">
-            <div class="footer__brand">
-                <p class="footer__copy">&copy; 2026 PC Craft. Все права защищены.</p>
-                <div class="footer__contacts">
-                    <a href="tel:+79509596033">+7 (950) 959-60-33</a>
-                    <a href="mailto:kuznetsov6033@gmail.com">kuznetsov6033@gmail.com</a>
-                </div>
-            </div>
-
-            <div class="socials" aria-label="Социальные сети">
-                <a href="https://t.me/Amanito777" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="socials__link">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-                        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-                    </svg>
-                </a>
-                <a href="https://vk.com/umpalumpa123" target="_blank" rel="noopener noreferrer" aria-label="VK" class="socials__link">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-                        <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.341 1.26 2.14 1.818.605.422 1.064.33 1.064.33l2.137-.03s1.117-.07.587-.964c-.043-.073-.308-.661-1.588-1.87-1.34-1.264-1.16-1.059.453-3.246.983-1.332 1.376-2.145 1.253-2.493-.117-.332-.84-.244-.84-.244l-2.406.015s-.178-.025-.31.056c-.13.079-.212.262-.212.262s-.382 1.03-.89 1.907c-1.07 1.85-1.499 1.948-1.674 1.832-.407-.267-.305-1.075-.305-1.648 0-1.793.267-2.54-.521-2.733-.262-.065-.454-.107-1.123-.114-.858-.009-1.585.003-1.996.208-.274.136-.485.44-.356.457.159.022.519.099.71.363.246.341.237 1.107.237 1.107s.142 2.11-.33 2.371c-.325.18-.77-.187-1.725-1.865-.489-.859-.859-1.81-.859-1.81s-.07-.176-.198-.272c-.154-.115-.37-.151-.37-.151l-2.286.015s-.343.01-.469.161c-.112.135-.009.414-.009.414s1.79 4.258 3.817 6.403c1.858 1.967 3.968 1.838 3.968 1.838h.955z"/>
-                    </svg>
-                </a>
-                <a href="https://github.com/paperosa2000" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="socials__link">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                    </svg>
-                </a>
-            </div>
+        <div class="footer__socials" aria-label="Социальные сети">
+          <a href="https://t.me/Amanito777" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="social-btn">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+            </svg>
+          </a>
+          <a href="https://vk.com/umpalumpa123" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте" class="social-btn">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.341 1.26 2.14 1.818.605.422 1.064.33 1.064.33l2.137-.03s1.117-.07.587-.964c-.043-.073-.308-.661-1.588-1.87-1.34-1.264-1.16-1.059.453-3.246.983-1.332 1.376-2.145 1.253-2.493-.117-.332-.84-.244-.84-.244l-2.406.015s-.178-.025-.31.056c-.13.079-.212.262-.212.262s-.382 1.03-.89 1.907c-1.07 1.85-1.499 1.948-1.674 1.832-.407-.267-.305-1.075-.305-1.648 0-1.793.267-2.54-.521-2.733-.262-.065-.454-.107-1.123-.114-.858-.009-1.585.003-1.996.208-.274.136-.485.44-.356.457.159.022.519.099.71.363.246.341.237 1.107.237 1.107s.142 2.11-.33 2.371c-.325.18-.77-.187-1.725-1.865-.489-.859-.859-1.81-.859-1.81s-.07-.176-.198-.272c-.154-.115-.37-.151-.37-.151l-2.286.015s-.343.01-.469.161c-.112.135-.009.414-.009.414s1.79 4.258 3.817 6.403c1.858 1.967 3.968 1.838 3.968 1.838h.955z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/paperosa2000" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-btn">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+          </a>
         </div>
-    </footer>
+      </footer>
+    </div>
+  </div>
 
-    <script src="js/main.js"></script>
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Просмотр фотографии работы">
+    <div class="lightbox__dialog panel">
+      <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+      <div class="lightbox__img-wrap">
+        <img src="" alt="" id="lightboxImg">
+      </div>
+      <div class="lightbox__meta">
+        <span class="mono lightbox__tag" id="lightboxTag"></span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+        <p class="mono lightbox__specs" id="lightboxSpecs"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
