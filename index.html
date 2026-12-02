@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Craft — Сборка, апгрейд и настройка ПК</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#hero" class="logo">
+                <img src="img/logo.svg" alt="Логотип PC Craft" class="logo__icon" width="36" height="36">
+                <span>PC Craft</span>
+            </a>
+
+            <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav" id="mainNav">
+                <a href="#hero" class="nav__link">Главная</a>
+                <a href="#about" class="nav__link">Обо мне</a>
+                <a href="#portfolio" class="nav__link">Портфолио</a>
+                <a href="#contact" class="nav__link">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="container hero__content">
+                <p class="hero__tag">Индивидуальный подбор комплектующих</p>
+                <h1 class="hero__title">Тихие и мощные ПК под задачи и бюджет</h1>
+                <p class="hero__text">
+                    Собираю компьютеры для игр, программирования, 3D-графики и учёбы.
+                    Подбираю совместимые комплектующие без переплаты за маркетинг, делаю аккуратный
+                    кабель-менеджмент и проверяю систему под нагрузкой до выдачи.
+                </p>
+                <div class="hero__actions">
+                    <a href="#contact" class="btn btn--primary">Рассчитать сборку</a>
+                    <a href="#portfolio" class="btn btn--outline">Посмотреть работы</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section about">
+            <div class="container">
+                <h2 class="section__title">Обо мне</h2>
+                <div class="about__grid">
+                    <div class="about__text">
+                        <p>
+                            Занимаюсь сборкой, диагностикой и модернизацией настольных компьютеров более трёх лет.
+                            Главная цель в каждом проекте — сбалансировать процессор, видеокарту, охлаждение и блок
+                            питания так, чтобы система работала стабильно, тихо и без перегрева даже под длительной нагрузкой.
+                        </p>
+                        <p>
+                            Перед сборкой составляю прозрачную смету со ссылками на магазины. После монтажа обновляю BIOS,
+                            настраиваю XMP-профиль оперативной памяти, кривые оборотов вентиляторов и прогоняю стресс-тесты
+                            OCCT и FurMark. Также помогаю ускорить старые ПК: чистка от пыли, замена термопасты и установка SSD.
+                        </p>
+                    </div>
+                    <ul class="stats">
+                        <li class="stats__item">
+                            <span class="stats__num">40+</span>
+                            <span class="stats__label">собранных и обновлённых систем</span>
+                        </li>
+                        <li class="stats__item">
+                            <span class="stats__num">24 ч</span>
+                            <span class="stats__label">средний срок сборки и тестов</span>
+                        </li>
+                        <li class="stats__item">
+                            <span class="stats__num">100%</span>
+                            <span class="stats__label">прозрачная смета комплектующих</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="section portfolio">
+            <div class="container">
+                <h2 class="section__title">Портфолио и рабочие станции</h2>
+                <p class="section__subtitle">
+                    Примеры сборок, обслуживания системных блоков и настройки рабочих мест.
+                </p>
+
+                <div class="gallery">
+                    <figure class="card">
+                        <div class="card__img-wrap">
+                            <img src="img/work-1.jpg" alt="Готовая сборка ПК в корпусе с закалённым стеклом" loading="lazy">
+                        </div>
+                        <figcaption class="card__caption">
+                            <h3>Игровой и рабочий системный блок</h3>
+                            <p>Сборка в строгом чёрном корпусе с закалённым стеклом и продуваемой передней панелью.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="card">
+                        <div class="card__img-wrap">
+                            <img src="img/work-2.jpg" alt="Кабель-менеджмент и охлаждение внутри корпуса" loading="lazy">
+                        </div>
+                        <figcaption class="card__caption">
+                            <h3>Кабель-менеджмент и охлаждение</h3>
+                            <p>Скрытая укладка проводов, двухбашенный кулер, RTX от Gigabyte и настройка воздушного потока.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="card">
+                        <div class="card__img-wrap">
+                            <img src="img/work-3.jpg" alt="Подбор и проверка видеокарты Palit" loading="lazy">
+                        </div>
+                        <figcaption class="card__caption">
+                            <h3>Подбор и тестирование видеокарт</h3>
+                            <p>Проверка температур, обслуживания и стабильности GPU под нагрузкой перед установкой.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="card">
+                        <div class="card__img-wrap">
+                            <img src="img/work-4.jpg" alt="Комплект апгрейда на базе MSI A520M-A PRO" loading="lazy">
+                        </div>
+                        <figcaption class="card__caption">
+                            <h3>Апгрейд платформы под бюджет</h3>
+                            <p>Сборка комплекта MSI A520M-A PRO, башни ID-Cooling SE-903-XT Black и памяти XPG.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <div class="container contact__wrap">
+                <div class="contact__info">
+                    <h2 class="section__title">Связаться со мной</h2>
+                    <p>
+                        Опишите ваши задачи, примерный бюджет и пожелания по размерам корпуса или уровню шума.
+                        Заявка сразу уйдёт в Telegram — отвечу в течение дня и предложу 2–3 оптимальные конфигурации.
+                    </p>
+                </div>
+
+                <form class="form" id="feedbackForm" novalidate>
+                    <div class="form__group">
+                        <label for="userName">Имя</label>
+                        <input type="text" id="userName" name="name" placeholder="Например, Алексей" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="userEmail">Email</label>
+                        <input type="email" id="userEmail" name="email" placeholder="example@mail.ru" required>
+                        <span class="form__error" id="emailError"></span>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="userMessage">Сообщение</label>
+                        <textarea id="userMessage" name="message" rows="4" placeholder="Бюджет, задачи (игры, код, монтаж)..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary form__submit" id="submitBtn">Отправить в Telegram</button>
+                    <p class="form__status" id="formStatus" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__brand">
+                <p class="footer__copy">&copy; 2026 PC Craft. Все права защищены.</p>
+                <div class="footer__contacts">
+                    <a href="tel:+79509596033">+7 (950) 959-60-33</a>
+                    <a href="mailto:kuznetsov6033@gmail.com">kuznetsov6033@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="socials" aria-label="Социальные сети">
+                <a href="https://t.me/Amanito777" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="socials__link">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                    </svg>
+                </a>
+                <a href="https://vk.com/umpalumpa123" target="_blank" rel="noopener noreferrer" aria-label="VK" class="socials__link">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.341 1.26 2.14 1.818.605.422 1.064.33 1.064.33l2.137-.03s1.117-.07.587-.964c-.043-.073-.308-.661-1.588-1.87-1.34-1.264-1.16-1.059.453-3.246.983-1.332 1.376-2.145 1.253-2.493-.117-.332-.84-.244-.84-.244l-2.406.015s-.178-.025-.31.056c-.13.079-.212.262-.212.262s-.382 1.03-.89 1.907c-1.07 1.85-1.499 1.948-1.674 1.832-.407-.267-.305-1.075-.305-1.648 0-1.793.267-2.54-.521-2.733-.262-.065-.454-.107-1.123-.114-.858-.009-1.585.003-1.996.208-.274.136-.485.44-.356.457.159.022.519.099.71.363.246.341.237 1.107.237 1.107s.142 2.11-.33 2.371c-.325.18-.77-.187-1.725-1.865-.489-.859-.859-1.81-.859-1.81s-.07-.176-.198-.272c-.154-.115-.37-.151-.37-.151l-2.286.015s-.343.01-.469.161c-.112.135-.009.414-.009.414s1.79 4.258 3.817 6.403c1.858 1.967 3.968 1.838 3.968 1.838h.955z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/paperosa2000" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="socials__link">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
