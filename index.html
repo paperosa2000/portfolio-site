@@ -7,89 +7,105 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?=33">
+  <link rel="stylesheet" href="css/style.css?v=40">
 </head>
 <body>
   <div class="app-shell">
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
     <aside class="rail" id="sideRail">
       <div class="rail__top">
         <a href="#home" class="brand" data-route="home" aria-label="КПК — На главную">
-          <img src="img/logo.svg?=33" alt="Логотип КПК" class="brand__mark" width="38" height="38">
+          <img src="img/logo.svg?v=40" alt="Логотип КПК" class="brand__mark" width="38" height="38">
           <div class="brand__meta">
             <span class="brand__name">КПК</span>
-            <span class="brand__sub">КУЗНЕЦОВ ПК · РФ</span>
+            <span class="brand__sub">СПБ · ДОСТАВКА ПО РФ</span>
           </div>
         </a>
 
-        <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
-          <span></span>
-          <span></span>
-        </button>
+        <div class="rail__controls">
+          <button type="button" class="theme-toggle theme-toggle--mobile" data-theme-toggle aria-label="Переключить тему оформления">
+            <span class="theme-toggle__dot" aria-hidden="true"></span>
+            <span data-theme-label>Светлая</span>
+          </button>
+
+          <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawerPanel">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
 
-      <nav class="nav" id="mainNav" aria-label="Навигация по разделам">
-        <span class="nav__group-label">РАЗДЕЛЫ</span>
-        <a href="#home" class="nav__link is-active" data-route="home">
-          <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <rect x="3" y="3" width="8" height="8" rx="1.5"/>
-            <rect x="13" y="3" width="8" height="8" rx="1.5"/>
-            <rect x="3" y="13" width="8" height="8" rx="1.5"/>
-            <rect x="13" y="13" width="8" height="8" rx="1.5"/>
-          </svg>
-          <span>Главная</span>
-          <span class="nav__idx">01</span>
-        </a>
-        <a href="#builds" class="nav__link" data-route="builds">
-          <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <rect x="5" y="3" width="14" height="18" rx="2"/>
-            <line x1="9" y1="7" x2="15" y2="7"/>
-            <circle cx="12" cy="14" r="2.5"/>
-          </svg>
-          <span>Готовые ПК</span>
-          <span class="nav__idx">02</span>
-        </a>
-        <a href="#works" class="nav__link" data-route="works">
-          <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="16" rx="2"/>
-            <circle cx="9" cy="10" r="1.5"/>
-            <path d="M21 16l-5-5-4 4-2-2-7 7"/>
-          </svg>
-          <span>Работы</span>
-          <span class="nav__idx">03</span>
-        </a>
-        <a href="#services" class="nav__link" data-route="services">
-          <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-          </svg>
-          <span>Услуги</span>
-          <span class="nav__idx">04</span>
-        </a>
-        <a href="#configurator" class="nav__link nav__link--accent" data-route="configurator">
-          <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16"/>
-            <circle cx="9" cy="6" r="2" fill="currentColor"/>
-            <circle cx="15" cy="12" r="2" fill="currentColor"/>
-            <circle cx="11" cy="18" r="2" fill="currentColor"/>
-          </svg>
-          <span>Подбор ПК</span>
-          <span class="nav__idx">05</span>
-        </a>
-        <a href="#contacts" class="nav__link" data-route="contacts">
-          <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>
-            <path d="M3 7l9 6 9-6"/>
-          </svg>
-          <span>Контакты</span>
-          <span class="nav__idx">06</span>
-        </a>
-      </nav>
+      <div class="rail__drawer" id="drawerPanel">
+        <nav class="nav" id="mainNav" aria-label="Навигация по разделам">
+          <span class="nav__group-label">РАЗДЕЛЫ</span>
+          <a href="#home" class="nav__link is-active" data-route="home">
+            <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+              <rect x="13" y="3" width="8" height="8" rx="1.5"/>
+              <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+              <rect x="13" y="13" width="8" height="8" rx="1.5"/>
+            </svg>
+            <span>Главная</span>
+            <span class="nav__idx">01</span>
+          </a>
+          <a href="#builds" class="nav__link" data-route="builds">
+            <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="5" y="3" width="14" height="18" rx="2"/>
+              <line x1="9" y1="7" x2="15" y2="7"/>
+              <circle cx="12" cy="14" r="2.5"/>
+            </svg>
+            <span>Готовые ПК</span>
+            <span class="nav__idx">02</span>
+          </a>
+          <a href="#works" class="nav__link" data-route="works">
+            <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <circle cx="9" cy="10" r="1.5"/>
+              <path d="M21 16l-5-5-4 4-2-2-7 7"/>
+            </svg>
+            <span>Работы</span>
+            <span class="nav__idx">03</span>
+          </a>
+          <a href="#services" class="nav__link" data-route="services">
+            <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+            <span>Услуги</span>
+            <span class="nav__idx">04</span>
+          </a>
+          <a href="#configurator" class="nav__link nav__link--accent" data-route="configurator">
+            <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+              <circle cx="9" cy="6" r="2" fill="currentColor"/>
+              <circle cx="15" cy="12" r="2" fill="currentColor"/>
+              <circle cx="11" cy="18" r="2" fill="currentColor"/>
+            </svg>
+            <span>Подбор ПК</span>
+            <span class="nav__idx">05</span>
+          </a>
+          <a href="#contacts" class="nav__link" data-route="contacts">
+            <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+            <span>Контакты</span>
+            <span class="nav__idx">06</span>
+          </a>
+        </nav>
 
-      <div class="rail__foot">
-        <div class="status-pill" id="orderStatusPill">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="orderStatusText">Приём заявок открыт</span>
+        <div class="rail__foot">
+          <div class="status-pill" id="orderStatusPill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="orderStatusText">Приём заявок открыт</span>
+          </div>
+          <p class="rail__code">KPC-SYS / REV 4.0</p>
         </div>
-        <p class="rail__code">KPC-SYS / REV 3.3</p>
+
+        <div class="drawer-handle" id="drawerHandle" aria-hidden="true">
+          <span></span>
+        </div>
       </div>
     </aside>
 
@@ -101,10 +117,10 @@
           <span class="topbar__current" id="topbarTitle">Главная</span>
         </div>
         <div class="topbar__right">
-          <span class="topbar__loc mono">РАБОТАЕМ ПО ВСЕЙ РФ</span>
-          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему оформления">
+          <span class="topbar__loc mono">САНКТ-ПЕТЕРБУРГ · ВСЯ РФ</span>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Переключить тему оформления">
             <span class="theme-toggle__dot" aria-hidden="true"></span>
-            <span id="themeToggleLabel">Светлая</span>
+            <span data-theme-label>Светлая</span>
           </button>
           <a href="#configurator" class="btn btn--primary btn--sm" data-route="configurator">Собрать ПК ↗</a>
         </div>
@@ -119,7 +135,7 @@
               <h1 class="hero__title">Сборка, апгрейд и обслуживание ПК с инженерным подходом</h1>
               <p class="hero__lead">
                 Собираем настольные и компактные системы под конкретные задачи — от браузера и игр до монтажа и локальных нейросетей.
-                Обслуживаем видеокарты и ноутбуки, аккуратно укладываем кабели, проверяем каждую машину стресс-тестами и работаем по всей РФ.
+                Обслуживаем видеокарты и ноутбуки, проверяем каждую машину стресс-тестами. Личная встреча в Санкт-Петербурге и бережная доставка по всей РФ.
               </p>
               <div class="hero__actions">
                 <a href="#configurator" class="btn btn--primary" data-route="configurator">Подобрать ПК ↗</a>
@@ -277,24 +293,48 @@
             <form class="config-form" id="pcConfigForm" novalidate>
               <div class="panel config-block" role="group" aria-labelledby="config-step-1">
                 <h3 class="config-legend" id="config-step-1"><span class="mono">01</span> Бюджет на сборку</h3>
-                <div class="budget-row">
-                  <div class="budget-input-wrap">
-                    <label for="budgetNumber" class="field-label">Ориентировочная сумма, ₽</label>
-                    <input type="number" id="budgetNumber" name="budget" min="30000" max="500000" step="5000" value="110000">
+
+                <div class="budget-controls" id="budgetControls">
+                  <div class="budget-row">
+                    <div class="budget-input-wrap">
+                      <label for="budgetNumber" class="field-label">Ориентировочная сумма, ₽</label>
+                      <input type="text" inputmode="numeric" id="budgetNumber" name="budget" value="110000" placeholder="Например, 85000" autocomplete="off">
+                    </div>
+                    <div class="budget-presets" aria-label="Быстрый выбор бюджета">
+                      <button type="button" class="preset-btn" data-budget="60000">60 000 ₽</button>
+                      <button type="button" class="preset-btn is-active" data-budget="110000">110 000 ₽</button>
+                      <button type="button" class="preset-btn" data-budget="160000">160 000 ₽</button>
+                      <button type="button" class="preset-btn" data-budget="250000">250 000 ₽</button>
+                    </div>
                   </div>
-                  <div class="budget-presets" aria-label="Быстрый выбор бюджета">
-                    <button type="button" class="preset-btn" data-budget="60000">60 000 ₽</button>
-                    <button type="button" class="preset-btn is-active" data-budget="110000">110 000 ₽</button>
-                    <button type="button" class="preset-btn" data-budget="160000">160 000 ₽</button>
-                    <button type="button" class="preset-btn" data-budget="250000">250 000 ₽</button>
+
+                  <div class="accordion" id="budgetWarnAccordion">
+                    <div class="accordion__inner">
+                      <div class="budget-warn" role="alert">
+                        <span class="budget-warn__icon mono" aria-hidden="true">!</span>
+                        <span>Минимальная цена сборки — от 25 000 ₽. Укажите сумму выше или отметьте «Договорная цена».</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="slider-wrap">
+                    <input type="range" id="budgetRange" class="range-slider" min="25000" max="350000" step="5000" value="110000" aria-label="Ползунок бюджета">
+                    <div class="range-scale mono">
+                      <span>25 000 ₽</span>
+                      <span>150 000 ₽</span>
+                      <span>350 000 ₽</span>
+                    </div>
                   </div>
                 </div>
-                <input type="range" id="budgetRange" class="range-slider" min="35000" max="350000" step="5000" value="110000" aria-label="Ползунок бюджета">
-                <div class="range-scale mono">
-                  <span>35 000 ₽</span>
-                  <span>150 000 ₽</span>
-                  <span>350 000 ₽</span>
-                </div>
+
+                <label class="negotiable-toggle">
+                  <input type="checkbox" id="budgetNegotiable" name="negotiable">
+                  <span class="negotiable-toggle__check" aria-hidden="true"></span>
+                  <span class="negotiable-toggle__text">
+                    <strong>Договорная цена</strong>
+                    <small>Пока не определился с суммой — обсудим оптимальный бюджет под задачи</small>
+                  </span>
+                </label>
               </div>
 
               <div class="panel config-block" role="group" aria-labelledby="config-step-2">
@@ -512,19 +552,20 @@
                 </div>
 
                 <div class="channel-block">
-                  <span class="field-label">Через что удобнее связаться?</span>
+                  <span class="field-label">Куда отправить готовый бриф?</span>
+                  <p class="channel-hint">Откроется выбранный мессенджер или почта с уже собранным текстом заявки.</p>
                   <div class="channel-grid">
                     <label class="channel-pill">
                       <input type="radio" name="configChannel" value="telegram" checked>
-                      <span>Telegram <small class="mono">@Amanito777</small></span>
+                      <span>Telegram <small class="mono">чат с мастером</small></span>
                     </label>
                     <label class="channel-pill">
                       <input type="radio" name="configChannel" value="email">
-                      <span>Почта <small class="mono">Gmail</small></span>
+                      <span>Почта <small class="mono">письмо на Gmail</small></span>
                     </label>
                     <label class="channel-pill">
                       <input type="radio" name="configChannel" value="vk">
-                      <span>ВКонтакте <small class="mono">VK</small></span>
+                      <span>ВКонтакте <small class="mono">диалог ВК</small></span>
                     </label>
                   </div>
                 </div>
@@ -638,7 +679,7 @@
               </div>
 
               <div class="channel-block">
-                <span class="field-label">Способ связи:</span>
+                <span class="field-label">Куда отправить заявку?</span>
                 <div class="channel-grid">
                   <label class="channel-pill">
                     <input type="radio" name="contactChannel" value="telegram" checked>
@@ -666,7 +707,7 @@
         <div class="footer__left">
           <span class="mono">&copy; 2026 КПК (KPC)</span>
           <span class="footer__dot" aria-hidden="true">·</span>
-          <span>Доставка по РФ</span>
+          <span>СПб · Доставка по РФ</span>
           <span class="footer__dot" aria-hidden="true">·</span>
           <a href="tel:+79509596033">+7 (950) 959-60-33</a>
           <span class="footer__dot" aria-hidden="true">·</span>
@@ -709,7 +750,7 @@
     </div>
   </div>
 
-  <script src="js/site-config.js?=33"></script>
-  <script src="js/main.js?=33"></script>
+  <script src="js/site-config.js?v=40"></script>
+  <script src="js/main.js?v=40"></script>
 </body>
 </html>

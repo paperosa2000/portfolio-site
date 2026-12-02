@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const config = window.SITE_CONFIG;
   const contacts = config.contacts;
+  const MIN_BUDGET = 25000;
 
   const purposeNames = {
     games: "Игры",
@@ -24,14 +25,17 @@ document.addEventListener("DOMContentLoaded", () => {
     return atIndex > 0 && email.includes(".", atIndex + 1);
   }
 
-  // Тема оформления
+  // Тема оформления (синхронизация мобильной и десктопной кнопок)
   const root = document.documentElement;
-  const themeBtn = document.getElementById("themeToggle");
-  const themeLabel = document.getElementById("themeToggleLabel");
+  const themeButtons = document.querySelectorAll("[data-theme-toggle]");
+  const themeLabels = document.querySelectorAll("[data-theme-label]");
 
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
-    themeLabel.textContent = theme === "dark" ? "Светлая" : "Тёмная";
+    const label = theme === "dark" ? "Светлая" : "Тёмная";
+    themeLabels.forEach((el) => {
+      el.textContent = label;
+    });
     try {
       localStorage.setItem("kpc_theme", theme);
     } catch (_) {}
@@ -44,8 +48,10 @@ document.addEventListener("DOMContentLoaded", () => {
   } catch (_) {}
   setTheme(startTheme);
 
-  themeBtn.addEventListener("click", () => {
-    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  themeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
   });
 
   // Статус приёма заявок из site-config.js
@@ -65,22 +71,95 @@ document.addEventListener("DOMContentLoaded", () => {
     contactNotice.hidden = false;
   }
 
-  // Переключение разделов по #hash
+  // Навигация, мобильное меню-шторка, закрытие по тапу мимо и свайп вверх
   const views = document.querySelectorAll(".view");
   const navLinks = document.querySelectorAll(".nav__link");
   const topbarTitle = document.getElementById("topbarTitle");
+  const sideRail = document.getElementById("sideRail");
+  const drawerPanel = document.getElementById("drawerPanel");
+  const drawerHandle = document.getElementById("drawerHandle");
+  const navBackdrop = document.getElementById("navBackdrop");
   const burgerBtn = document.getElementById("burgerBtn");
-  const mainNav = document.getElementById("mainNav");
 
-  function closeNav() {
-    mainNav.classList.remove("is-open");
-    burgerBtn.setAttribute("aria-expanded", "false");
+  function setNavOpen(open) {
+    sideRail.classList.toggle("is-open", open);
+    burgerBtn.classList.toggle("is-open", open);
+    navBackdrop.classList.toggle("is-open", open);
+    burgerBtn.setAttribute("aria-expanded", String(open));
+    burgerBtn.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    document.body.classList.toggle("nav-locked", open && window.innerWidth <= 960);
+    drawerPanel.classList.remove("is-dragging");
+    drawerPanel.style.transform = "";
+    navBackdrop.style.opacity = "";
   }
 
   burgerBtn.addEventListener("click", () => {
-    const opened = mainNav.classList.toggle("is-open");
-    burgerBtn.setAttribute("aria-expanded", String(opened));
+    setNavOpen(!sideRail.classList.contains("is-open"));
   });
+
+  navBackdrop.addEventListener("click", () => setNavOpen(false));
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 960 && sideRail.classList.contains("is-open")) {
+      setNavOpen(false);
+    }
+  });
+
+  // Свайп вверх по выдвижной шторке для плавного сворачивания
+  let swipeStartY = 0;
+  let swipeStartTime = 0;
+  let swipeDeltaY = 0;
+  let isSwiping = false;
+
+  drawerPanel.addEventListener("touchstart", (event) => {
+    if (window.innerWidth > 960 || !sideRail.classList.contains("is-open")) return;
+    if (event.touches.length !== 1) return;
+
+    const onHandle = Boolean(event.target.closest("#drawerHandle"));
+    const atBottom = drawerPanel.scrollTop + drawerPanel.clientHeight >= drawerPanel.scrollHeight - 4;
+    if (!onHandle && !atBottom) return;
+
+    swipeStartY = event.touches[0].clientY;
+    swipeStartTime = Date.now();
+    swipeDeltaY = 0;
+    isSwiping = true;
+  }, { passive: true });
+
+  drawerPanel.addEventListener("touchmove", (event) => {
+    if (!isSwiping) return;
+    const currentY = event.touches[0].clientY;
+    const dy = currentY - swipeStartY;
+
+    if (dy < 0) {
+      swipeDeltaY = dy;
+      drawerPanel.classList.add("is-dragging");
+      drawerPanel.style.transform = `translate3d(0, ${dy}px, 0)`;
+      const fade = Math.max(0.1, 1 - Math.abs(dy) / 260);
+      navBackdrop.style.opacity = String(fade);
+      event.preventDefault();
+    } else {
+      swipeDeltaY = 0;
+    }
+  }, { passive: false });
+
+  function finishSwipe() {
+    if (!isSwiping) return;
+    isSwiping = false;
+    const elapsed = Math.max(1, Date.now() - swipeStartTime);
+    const velocity = Math.abs(swipeDeltaY) / elapsed;
+
+    drawerPanel.classList.remove("is-dragging");
+    drawerPanel.style.transform = "";
+    navBackdrop.style.opacity = "";
+
+    if (swipeDeltaY < -55 || (swipeDeltaY < -20 && velocity > 0.45)) {
+      setNavOpen(false);
+    }
+    swipeDeltaY = 0;
+  }
+
+  drawerPanel.addEventListener("touchend", finishSwipe);
+  drawerPanel.addEventListener("touchcancel", finishSwipe);
 
   function openRoute(route, updateHash = true) {
     const section = document.querySelector(`.view[data-view="${route}"]`);
@@ -94,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     topbarTitle.textContent = section.dataset.title || "Главная";
-    closeNav();
+    setNavOpen(false);
 
     if (updateHash && window.location.hash !== `#${route}`) {
       history.pushState(null, "", `#${route}`);
@@ -201,7 +280,9 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.addEventListener("click", () => {
         const build = config.readyBuilds.find((b) => b.id === btn.dataset.customizeBuild);
         if (!build) return;
-        setBudget(build.price);
+        budgetNegotiable.checked = false;
+        updateNegotiableState();
+        setBudgetFromControl(build.price);
         configWishes.value = `За основу взять готовую сборку ${build.code} (${formatPrice(build.price)}), но хочу уточнить детали: `;
         refreshBrief();
         openRoute("configurator", true);
@@ -247,7 +328,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target === lightbox) closeLightbox();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
+    if (e.key !== "Escape") return;
+    if (lightbox.classList.contains("is-open")) {
+      closeLightbox();
+    } else if (sideRail.classList.contains("is-open")) {
+      setNavOpen(false);
+    }
   });
 
   function renderWorks() {
@@ -313,6 +399,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Панель услуг
   const servicesGrid = document.getElementById("servicesGrid");
+  const serviceDock = document.getElementById("serviceDock");
   const selectedCountEl = document.getElementById("selectedServicesCount");
   const selectedListEl = document.getElementById("selectedServicesList");
   const applyServicesBtn = document.getElementById("applyServicesBtn");
@@ -321,6 +408,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateServicesBar() {
     const items = Array.from(pickedServices);
     selectedCountEl.textContent = String(items.length);
+    serviceDock.classList.toggle("has-items", items.length > 0);
     selectedListEl.textContent = items.length
       ? items.join(" · ")
       : "Отметьте нужные карточки выше, чтобы сразу перенести их в заявку";
@@ -370,8 +458,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Конфигуратор подбора ПК
+  const budgetControls = document.getElementById("budgetControls");
   const budgetInput = document.getElementById("budgetNumber");
   const budgetSlider = document.getElementById("budgetRange");
+  const budgetWarn = document.getElementById("budgetWarnAccordion");
+  const budgetNegotiable = document.getElementById("budgetNegotiable");
   const presetBtns = document.querySelectorAll(".preset-btn");
   const purposeBoxes = document.querySelectorAll('input[name="purpose"]');
   const strategyInputs = document.querySelectorAll('input[name="strategy"]');
@@ -402,28 +493,66 @@ document.addEventListener("DOMContentLoaded", () => {
   const briefPreview = document.getElementById("briefPreview");
   const copyBriefBtn = document.getElementById("copyBriefBtn");
 
+  function parseBudgetDigits() {
+    const clean = budgetInput.value.replace(/\D/g, "");
+    return clean === "" ? null : Number(clean);
+  }
+
   function updateSliderTrack() {
-    const min = Number(budgetSlider.min) || 35000;
+    const min = Number(budgetSlider.min) || MIN_BUDGET;
     const max = Number(budgetSlider.max) || 350000;
     const val = Number(budgetSlider.value) || min;
-    const pct = ((val - min) / (max - min)) * 100;
+    const pct = Math.min(100, Math.max(0, ((val - min) / (max - min)) * 100));
     budgetSlider.style.background = `linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, var(--line-strong) ${pct}%, var(--line-strong) 100%)`;
   }
 
-  function setBudget(val) {
-    const amount = Math.max(30000, Number(val) || 30000);
-    budgetInput.value = amount;
-    budgetSlider.value = Math.min(350000, Math.max(35000, amount));
+  function syncBudgetIndicators(amount) {
+    const sliderVal = amount === null ? MIN_BUDGET : Math.min(350000, Math.max(MIN_BUDGET, amount));
+    budgetSlider.value = sliderVal;
     updateSliderTrack();
+
     presetBtns.forEach((btn) => {
-      btn.classList.toggle("is-active", Number(btn.dataset.budget) === amount);
+      btn.classList.toggle("is-active", !budgetNegotiable.checked && amount === Number(btn.dataset.budget));
     });
+
+    const tooLow = !budgetNegotiable.checked && amount !== null && amount < MIN_BUDGET;
+    budgetWarn.classList.toggle("is-open", tooLow);
+  }
+
+  function setBudgetFromControl(val) {
+    const amount = Number(val) || MIN_BUDGET;
+    budgetInput.value = String(amount);
+    syncBudgetIndicators(amount);
     refreshBrief();
   }
 
-  budgetSlider.addEventListener("input", () => setBudget(budgetSlider.value));
-  budgetInput.addEventListener("input", () => setBudget(budgetInput.value));
-  presetBtns.forEach((btn) => btn.addEventListener("click", () => setBudget(btn.dataset.budget)));
+  function updateNegotiableState() {
+    const isNeg = budgetNegotiable.checked;
+    budgetControls.classList.toggle("is-disabled", isNeg);
+    budgetInput.disabled = isNeg;
+    budgetSlider.disabled = isNeg;
+    presetBtns.forEach((btn) => {
+      btn.disabled = isNeg;
+    });
+    syncBudgetIndicators(parseBudgetDigits());
+    refreshBrief();
+  }
+
+  // Свободный ручной ввод без принудительного сброса на 30 000
+  budgetInput.addEventListener("input", () => {
+    const digitsOnly = budgetInput.value.replace(/\D/g, "");
+    if (budgetInput.value !== digitsOnly) {
+      budgetInput.value = digitsOnly;
+    }
+    syncBudgetIndicators(digitsOnly === "" ? null : Number(digitsOnly));
+    refreshBrief();
+  });
+
+  budgetSlider.addEventListener("input", () => setBudgetFromControl(budgetSlider.value));
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => setBudgetFromControl(btn.dataset.budget));
+  });
+  budgetNegotiable.addEventListener("change", updateNegotiableState);
 
   purposeBoxes.forEach((box) => {
     box.addEventListener("change", () => {
@@ -465,6 +594,13 @@ document.addEventListener("DOMContentLoaded", () => {
     configEmail
   ].forEach((el) => el.addEventListener("input", refreshBrief));
 
+  function getBudgetDisplayText() {
+    if (budgetNegotiable.checked) return "Договорная";
+    const amount = parseBudgetDigits();
+    if (amount === null) return "Не указан";
+    return formatPrice(amount);
+  }
+
   function buildBriefText() {
     const purposes = Array.from(purposeBoxes)
       .filter((box) => box.checked)
@@ -475,7 +611,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const lines = [
       "Заявка на подбор ПК — КПК",
-      `Бюджет: ${formatPrice(budgetInput.value)}`,
+      `Бюджет: ${getBudgetDisplayText()}`,
       `Задачи: ${purposes.length ? purposes.map((p) => purposeNames[p]).join(", ") : "не уточнены"}`
     ];
 
@@ -503,7 +639,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const condition = document.querySelector('input[name="condition"]:checked')?.value || "";
     const channel = document.querySelector('input[name="configChannel"]:checked')?.value || "telegram";
 
-    sumBudget.textContent = formatPrice(budgetInput.value);
+    sumBudget.textContent = getBudgetDisplayText();
     sumPurpose.textContent = purposes.length ? purposes.join(", ") : "Не выбраны";
     sumStrategy.textContent = strategy;
     sumCondition.textContent = condition.includes("б/у") ? "Частично б/у (без гарантии)" : "Только новые";
@@ -512,7 +648,7 @@ document.addEventListener("DOMContentLoaded", () => {
     briefPreview.textContent = buildBriefText();
   }
 
-  // Отправка заявки через выбранный мессенджер или почту
+  // Отправка заявки через выбранный канал
   async function sendToChannel(channel, subject, text, statusNode) {
     statusNode.innerHTML = "";
     statusNode.className = "form-status form-status--ok";
@@ -574,7 +710,7 @@ document.addEventListener("DOMContentLoaded", () => {
       configStatus.textContent = "Текст брифа скопирован в буфер обмена.";
     } catch (_) {
       configStatus.className = "form-status form-status--err";
-      configStatus.textContent = "Не удалось скопировать автоматически — выделите текст в правой панели.";
+      configStatus.textContent = "Не удалось скопировать автоматически — выделите текст в листе подбора.";
     }
   });
 
@@ -583,6 +719,15 @@ document.addEventListener("DOMContentLoaded", () => {
     configNameError.textContent = "";
     configEmailError.textContent = "";
     configStatus.textContent = "";
+
+    const amount = parseBudgetDigits();
+    if (!budgetNegotiable.checked && (amount === null || amount < MIN_BUDGET)) {
+      budgetWarn.classList.add("is-open");
+      configStatus.className = "form-status form-status--err";
+      configStatus.textContent = "Минимальная цена сборки — от 25 000 ₽. Увеличьте бюджет или выберите «Договорная цена».";
+      budgetInput.focus();
+      return;
+    }
 
     const name = configName.value.trim();
     const email = configEmail.value.trim();
@@ -646,6 +791,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderBuilds();
   renderWorks();
   renderServices();
-  updateSliderTrack();
+  syncBudgetIndicators(parseBudgetDigits());
   refreshBrief();
 });
